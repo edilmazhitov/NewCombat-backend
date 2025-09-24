@@ -2,6 +2,7 @@ import 'dotenv/config'
 import express from "express"
 import cors from "cors"
 import mongoose from "mongoose";
+import router from "./router/index.js";
 
 const app = express()
 const PORT =  Number(process.env.PORT) || 8080
@@ -13,6 +14,9 @@ mongoose.connect('mongodb+srv://zusupovaerkinai_db_user:eUWREsQvkyfCj5BX@cluster
   .then(() => console.log("MongoDB connects: SUCCESS"))
   .catch((err) => console.log("ERROR MongoDB connect", err))
 
+
+app.use('/', router)
+
 const start = () => {
   try {
 
@@ -23,6 +27,7 @@ const start = () => {
     app.listen(PORT, () => {
       console.log(`Сервер запущен на: http://localhost:${PORT}`)
     })
+
   } catch (err) {
     console.log(err.message)
   }
